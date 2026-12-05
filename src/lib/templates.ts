@@ -1,5 +1,5 @@
 import type { BrandKit, TemplateDef } from "./types";
-import { UNITY_HEAD, UNITY_SUB, BONDS_NOTE, BONDS_TITLE, DUSSEHRA_HEAD, DUSSEHRA_SUB, HABITS_HEAD, HABITS_NOTE, QUIZ_DEFAULT } from "./template-paths";
+import { EMPOWER_HEAD, EMPOWER_SUB, UNITY_HEAD, UNITY_SUB, BONDS_NOTE, BONDS_TITLE, DUSSEHRA_HEAD, DUSSEHRA_SUB, HABITS_HEAD, HABITS_NOTE, QUIZ_DEFAULT } from "./template-paths";
 
 /**
  * Built-in approved templates — the designed "Minimalist" set. Each one is built from live Fabric objects in
@@ -16,6 +16,8 @@ export const BUILTIN_TEMPLATES: TemplateDef[] = [
     headline: DUSSEHRA_HEAD, sub: DUSSEHRA_SUB, thumbnail: "/templates/min-dussehra.jpg" },
   { id: "min-unity-day", name: "National Unity Day · Sardar Patel", category: "Post", topic: "Festivals", style: "Minimalist", layout: "art-unity", palette: ["#2a1593", "#6b4fc4"], sizeId: "portrait",
     headline: UNITY_HEAD, sub: UNITY_SUB, thumbnail: "/templates/min-unity-day.jpg" },
+  { id: "min-financial-empowerment", name: "Financial Empowerment 101 · Advisor's Pledge", category: "Post", topic: "Financial Literacy", style: "Minimalist", layout: "art-empowerment", palette: ["#1c026e", "#5df9c9"], sizeId: "post",
+    headline: EMPOWER_HEAD, sub: EMPOWER_SUB, thumbnail: "/templates/min-financial-empowerment.jpg" },
 ];
 
 export const gradientCss = (p: [string, string]) => `linear-gradient(150deg, ${p[0]}, ${p[1]})`;
