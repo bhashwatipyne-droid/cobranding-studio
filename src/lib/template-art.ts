@@ -12,7 +12,7 @@ import type { BuildInput, BuiltPage } from "./layouts";
 import { rect, tag, text } from "./layouts";
 import { ensureFont } from "./fabric-setup";
 import {
-  BONDS_NOTE, BONDS_TITLE, DUSSEHRA_HEAD, DUSSEHRA_SUB, HABITS_HEAD, HABITS_NOTE, NINE_GLYPH, QUIZ_BLOB, QUIZ_DEFAULT, QUIZ_PILL, UNITY_HEAD, UNITY_SUB, UNITY_GREETING, } from "./template-paths";
+  BONDS_NOTE, BONDS_TITLE, DUSSEHRA_HEAD, DUSSEHRA_SUB, HABITS_HEAD, HABITS_NOTE, NINE_GLYPH, QUIZ_BLOB, QUIZ_DEFAULT, QUIZ_PILL, UNITY_HEAD, UNITY_SUB, UNITY_GREETING, EMPOWER_HEAD, EMPOWER_SUB } from "./template-paths";
 
 type Pt = [number, number];
 const WEIGHTS = [300, 400, 500, 600, 700];
@@ -335,6 +335,40 @@ async function unity(inp: BuildInput): Promise<BuiltPage> {
   return { objects: o, background: "#f7f5fb" };
 }
 
+// ───────────────────────────── 6 · Financial Empowerment 101 ─────────────────────────────
+
+const EMPOWER_DIR = "/templates/financial-empowerment";
+const EMPOWER_INK = "#1c026e";
+
+/** A fixed picture at its own pixel size, placed by [x, y, w, h]. `cutout`: clicks pass through transparent pixels. */
+async function placed(src: string, [x, y, w, h]: [number, number, number, number], name: string, o: { locked?: boolean; cutout?: boolean } = {}) {
+  const img = await FabricImage.fromURL(src, { crossOrigin: "anonymous" });
+  const nw = img.width || w, nh = img.height || h;
+  img.set({ left: x, top: y, scaleX: w / nw, scaleY: h / nh });
+  if (o.cutout) img.set({ perPixelTargetFind: true });
+  if (o.locked) img.set({ selectable: false, evented: false });
+  return tag(img, "art", "image", { layerName: name });
+}
+
+async function empowerment(inp: BuildInput): Promise<BuiltPage> {
+  await ensureFont("Mulish", [400, 800]);
+  const o: FabricObject[] = [];
+  // traced from the supplied poster: texture, the mint circle, six cut-outs, then the two live lines of copy
+  o.push(await placed(`${EMPOWER_DIR}/texture.webp`, [0, 0, 1080, 1080], "Texture", { locked: true }));
+  o.push(shape(new Circle({ left: 205.14, top: 305.09, radius: 342.5, fill: "#5df9c9" }), "Circle"));
+  o.push(await placed(`${EMPOWER_DIR}/01.webp`, [147, 303, 786, 750], "Picture 1", { cutout: true }));
+  o.push(await placed(`${EMPOWER_DIR}/02.webp`, [54, 95, 971, 161], "Picture 2", { cutout: true }));
+  o.push(await placed(`${EMPOWER_DIR}/03.webp`, [0, 0, 1080, 1053], "Picture 3", { cutout: true }));
+  o.push(await placed(`${EMPOWER_DIR}/04.webp`, [559, 496, 66, 81], "Picture 4", { cutout: true }));
+  o.push(await placed(`${EMPOWER_DIR}/05.webp`, [948, 580, 72, 69], "Picture 5", { cutout: true }));
+  o.push(await placed(`${EMPOWER_DIR}/06.webp`, [40, 632, 968, 355], "Small details", { cutout: true }));
+  o.push(copy("sub", pick(inp.content.sub, EMPOWER_SUB), "Intro line", { left: 20.47, top: 130.35, width: 1037.66, size: 37.9, weight: 400, color: "#1a0565", font: "Mulish", align: "center", lineHeight: 1 }));
+  const head = copy("headline", pick(inp.content.headline, EMPOWER_HEAD), "Pledge", { left: 20.13, top: 175.7, width: 1039.6, size: 40.8, weight: 800, color: EMPOWER_INK, font: "Mulish", align: "center", lineHeight: 1.062 });
+  head.set({ charSpacing: -7 });
+  o.push(head);
+  return { objects: o, background: "#ffffff" };
+}
+
 // ───────────────────────────── entry ─────────────────────────────
 
 export async function buildArt(inp: BuildInput): Promise<BuiltPage> {
@@ -343,6 +377,7 @@ export async function buildArt(inp: BuildInput): Promise<BuiltPage> {
     case "art-bonds": return bonds(inp);
     case "art-habits": return habits(inp);
     case "art-unity": return unity(inp);
+    case "art-empowerment": return empowerment(inp);
     default: return dussehra(inp);
   }
 }

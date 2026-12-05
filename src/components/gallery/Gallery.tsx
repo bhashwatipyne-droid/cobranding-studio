@@ -11,7 +11,7 @@ import type { TemplateDef } from "@/lib/types";
 
 const TYPES = ["All types", "Infographic", "Interactive", "Post", "Carousel", "Reel Cover", "Video"];
 const STYLES = ["All styles", "Minimalist"];
-const TOPICS = ["All categories", "Mutual Funds", "Tax Planning", "Market Updates", "Festivals"];
+const TOPICS = ["All categories", "Mutual Funds", "Tax Planning", "Market Updates", "Festivals", "Financial Literacy"];
 const DATES = ["Anytime", "Today", "Last 7 days", "Last 30 days"];
 
 function ago(iso: string) {

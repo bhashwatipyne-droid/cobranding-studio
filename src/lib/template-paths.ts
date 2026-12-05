@@ -14,4 +14,6 @@ export const DUSSEHRA_HEAD = "Ayudha Puja honours the tools that help us achieve
 export const UNITY_HEAD = "The Iron Man.\nThe unifier.\nThe nation-builder.";
 export const UNITY_SUB = "Today, we honour a leader whose vision helped bring India together. Remembering Sardar Vallabhbhai Patel.";
 export const UNITY_GREETING = "Happy\nNational\nUnity Day.";
+export const EMPOWER_SUB = "Like a doctor's oath, an advisor's unsaid pledge is to";
+export const EMPOWER_HEAD = "prioritize their investors' financial wellbeing &\nsuccess before everything else.";
 export const DUSSEHRA_SUB = "review your mutual funds and make sure your financial tools are aligned with your goals.";
